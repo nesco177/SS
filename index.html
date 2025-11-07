@@ -332,43 +332,44 @@
     </table>
   </div>
 
+<script>
+  (function(){
+    const ACCESS_PW = "demo";
+    const HOURS = 8;
 
-  <script>
-    (function(){
-      const ACCESS_PW = "demo"; 
-      const HOURS = 8;
-      const KEY = "login_until";
+   
+    const APP_ID = "onoff_source_feeder_A";
+    const KEY = `login_until_${APP_ID}`;
 
-      const overlay = document.getElementById("loginOverlay");
-      const form = document.getElementById("loginForm");
-      const input = document.getElementById("passField");
-      const error = document.getElementById("loginError");
+    const overlay = document.getElementById("loginOverlay");
+    const form = document.getElementById("loginForm");
+    const input = document.getElementById("passField");
+    const error = document.getElementById("loginError");
 
-     
-      const expiry = Number(localStorage.getItem(KEY) || 0);
-      if (Date.now() < expiry) unlock();
+    const expiry = Number(localStorage.getItem(KEY) || 0);
+    if (Date.now() < expiry) unlock();
 
-      form.addEventListener("submit", function(e){
-        e.preventDefault();
-        error.style.display = "none";
-        if (input.value.trim() === ACCESS_PW) {
-          localStorage.setItem(KEY, String(Date.now() + HOURS*60*60*1000));
-          unlock();
-        } else {
-          error.style.display = "block";
-          input.select();
-        }
-      });
-
-      function unlock() {
-        overlay.style.display = "none";
-        document.body.style.overflow = "";
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      error.style.display = "none";
+      if (input.value.trim() === ACCESS_PW) {
+        localStorage.setItem(KEY, String(Date.now() + HOURS*60*60*1000));
+        unlock();
+      } else {
+        error.style.display = "block";
+        input.select();
       }
+    });
 
-      input.addEventListener('input', () => { error.style.display = "none"; });
-    })();
-  </script>
+    function unlock() {
+      overlay.style.display = "none";
+      document.body.style.overflow = "";
+    }
 
+    input.addEventListener('input', () => { error.style.display = "none"; });
+
+  })();
+</script>
 
   <script>
     const firebaseConfig = {
